@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+
+final class MainController extends AbstractController
+{
+
+    #[Route('/main',name: 'shop_index', methods: ['GET'])]
+    public function index(): Response
+    {
+        return $this->render('main/index.html.twig', [
+            'hello_message' => 'Bienvenido a la Tienda Online!',
+        ]);
+    }
+}
